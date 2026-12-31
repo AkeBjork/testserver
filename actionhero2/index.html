@@ -1,4 +1,4 @@
-<html lang="en-us"><script src="https://pygame-web.github.io/cdn/0.9.3/pythons.js" type=module id="site" data-python="python3.12" data-LINES=42 data-COLUMNS=132 data-os="vtx,snd,gui" async defer>#<!--
+<!DOCTYPE html><html lang="en"><script src="https://pygame-web.github.io/cdn/0.9.3/pythons.js" type=module id="site" data-python="python3.12" data-LINES=42 data-COLUMNS=132 data-os="vtx,snd,gui" async defer>#<!--
 
 print("""
 Loading Action Hero II from actionhero2.apk
@@ -23,7 +23,7 @@ from pathlib import Path
 # do not rename
 async def custom_site():
     import embed
-    platform.document.body.style.background = "#7f7f7f"
+    platform.document.body.style.background = "#0e1024"
 
     platform.window.transfer.hidden = true
     platform.window.canvas.style.visibility = "visible"
@@ -44,7 +44,7 @@ async def custom_site():
                 zip_ref.extractall(appdir.as_posix())
     else:
         import tarfile
-        async with platform.fopen("actionhero2.tar.gz", "rb") as archive:
+        async with platform.fopen("actionhero2.tar.gz?v=0.17.0-c70642bf", "rb") as archive:
             tar = tarfile.open(fileobj=archive, mode="r:gz")
             tar.extractall(path=appdir.as_posix(), filter='tar')
             tar.close()
@@ -147,7 +147,7 @@ config = {
     xtermjs : "1" ,
     _sdl2 : "canvas",
     user_canvas : 0,
-    user_canvas_managed : 0,
+    user_canvas_managed : 1,
     gui_divider : 2,
     ume_block : 1,
     can_close : 1,
@@ -286,9 +286,37 @@ function show_infobox() {
 
     <script src="https://pygame-web.github.io/cdn/0.9.3//browserfs.min.js"></script>
 
+<meta name="robots" content="noindex">
+<style>
+  html, body { background: #0e1024 !important; overflow: hidden; height: 100%; }
+  #canvas { width: 100vw !important; height: 100vh !important; inset: 0 !important; margin: 0 !important; outline: none; }
+  #infobox, #transfer, #crt, #pyconsole, #html { display: none !important; }
+  #start { position: fixed; inset: 0; z-index: 9999999; display: grid; place-content: center; justify-items: center; gap: 1rem;
+    background: #0e1024; color: #eef1ff; font-family: system-ui, sans-serif; text-align: center; padding: 1rem; }
+  #start h1 { margin: 0; color: #ffd740; font-size: clamp(2rem, 7vw, 4.5rem); letter-spacing: .06em; }
+  #start p { margin: 0; color: #aab4dc; }
+  #valg { display: grid; gap: .8rem; justify-items: center; }
+  #start [hidden] { display: none; }
+  #start button { font: inherit; font-size: 1.2rem; font-weight: 600; min-width: 17rem; padding: .8rem 1.4rem; border-radius: .6rem;
+    border: 2px solid #ffd740; background: transparent; color: #ffd740; cursor: pointer; }
+  #start button:first-child { background: #ffd740; color: #14172e; }
+  #start button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+</style>
+<script>window.AH_VERSJON = "0.17.0-c70642bf";</script>
+<script src="nettspill.js?v=0.17.0-c70642bf"></script>
 </head>
 
 <body>
+<main id="start">
+  <h1>ACTION HERO II</h1>
+  <div id="valg">
+    <button onclick="ahSide.start(true)">Play in full screen</button>
+    <button onclick="ahSide.start(false)">Play in this window</button>
+    <p>Hold Esc to leave full screen. Works best in Chrome or Edge.</p>
+  </div>
+  <p id="laster" role="status" hidden>Loading ...</p>
+  <p>alpha 0.17.0</p>
+</main>
 
     <div id="transfer" align=center>
 <!--        <div class="spinner" id='spinner'></div> -->

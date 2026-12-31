@@ -44,7 +44,7 @@ async def custom_site():
                 zip_ref.extractall(appdir.as_posix())
     else:
         import tarfile
-        async with platform.fopen("actionhero.tar.gz", "rb") as archive:
+        async with platform.fopen("actionhero.tar.gz?v=4724b09955", "rb") as archive:
             tar = tarfile.open(fileobj=archive, mode="r:gz")
             tar.extractall(path=appdir.as_posix(), filter='tar')
             tar.close()
@@ -286,6 +286,17 @@ function show_infobox() {
 
     <script src="https://pygame-web.github.io/cdn/0.9.3//browserfs.min.js"></script>
 
+<!-- versjon -->
+<script>
+// Finnes det en nyere utgave, hentes den før spillet starter. Ett forsøk per utgave.
+fetch("versjon.json?t=" + Date.now(), { cache: "no-store" }).then(s => s.json()).then(s => {
+  if (s.versjon && s.versjon !== "4724b09955" && sessionStorage.testspillHentet !== s.versjon) {
+    sessionStorage.testspillHentet = s.versjon;
+    location.replace(location.pathname + "?v=" + s.versjon);
+  }
+}).catch(() => {});
+</script>
+<!-- /versjon -->
 </head>
 
 <body>
