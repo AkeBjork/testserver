@@ -44,7 +44,7 @@ async def custom_site():
                 zip_ref.extractall(appdir.as_posix())
     else:
         import tarfile
-        async with platform.fopen("actionhero2.tar.gz?v=0.21.0-90851432", "rb") as archive:
+        async with platform.fopen("actionhero2.tar.gz?v=0.24.0-305c2875", "rb") as archive:
             tar = tarfile.open(fileobj=archive, mode="r:gz")
             tar.extractall(path=appdir.as_posix(), filter='tar')
             tar.close()
@@ -302,8 +302,8 @@ function show_infobox() {
   #start button:first-child { background: #ffd740; color: #14172e; }
   #start button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 </style>
-<script>window.AH_VERSJON = "0.21.0-90851432";</script>
-<script src="nettspill.js?v=0.21.0-90851432"></script>
+<script>window.AH_VERSJON = "0.24.0-305c2875";</script>
+<script src="nettspill.js?v=0.24.0-305c2875"></script>
 </head>
 
 <body>
@@ -313,9 +313,10 @@ function show_infobox() {
     <button onclick="ahSide.start(true)">Play in full screen</button>
     <button onclick="ahSide.start(false)">Play in this window</button>
     <p>Hold Esc to leave full screen. Works best in Chrome or Edge.</p>
+    <p id="pute" style="white-space: pre-line"></p>
   </div>
   <p id="laster" role="status" hidden>Loading ...</p>
-  <p>alpha 0.21.0</p>
+  <p>alpha 0.24.0</p>
 </main>
 
     <div id="transfer" align=center>

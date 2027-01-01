@@ -156,6 +156,25 @@ window.ahSide = (() => {
   sjekk().then(ny => { if (ny && !side.startet) side.lastNy(); });
   setInterval(sjekk, 3 * 60 * 1000);
 
+  // ---------- Kontrolleren ----------
+  // Viser hva nettleseren ser, så det er lett å finne ut hvor det stopper
+  const visPute = () => {
+    const felt = document.getElementById("pute");
+    if (!felt || side.startet) return;
+    let tekst = "Controller: not found yet. Press a button on it.";
+    try {
+      const alle = Array.from(navigator.getGamepads()).filter(p => p);
+      if (alle.length > 0) tekst = alle.map(p => {
+        const nede = p.buttons.map((k, n) => k.pressed ? n : -1).filter(n => n >= 0);
+        return `Controller: ${p.id.slice(0, 60)} (${p.buttons.length} buttons, `
+          + `${p.mapping || "unknown layout"})${nede.length ? " pressed: " + nede.join(" ") : ""}`;
+      }).join("\n");
+    } catch (feil) { tekst = "Controller: blocked by the browser."; }
+    if (felt.textContent !== tekst) felt.textContent = tekst;
+    requestAnimationFrame(visPute);
+  };
+  document.addEventListener("DOMContentLoaded", visPute);
+
   // ---------- Startskjermen ----------
   side.start = full => {
     side.startet = true;
@@ -167,9 +186,10 @@ window.ahSide = (() => {
     if (side.erKlar) side.klar();
   };
   side.klar = () => {
+    // Spillet kan bli klart før du trykker Play. Da venter siden på trykket.
     side.erKlar = true;
-    if (side.startet) document.getElementById("start").remove();
-    side.klar = () => {};
+    const start = document.getElementById("start");
+    if (side.startet && start) start.remove();
   };
   return side;
 })();
