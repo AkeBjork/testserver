@@ -132,6 +132,49 @@ window.ahSide = (() => {
     if (!document.fullscreenElement && navigator.keyboard && navigator.keyboard.unlock)
       navigator.keyboard.unlock();
   });
+  // ---------- Save code ----------
+  // Mens boksen er åpen, skal tastene gå til den og ikke til spillet
+  let boks = null, limtInn = "";
+  for (const navn of ["keydown", "keypress"])
+    window.addEventListener(navn, e => {
+      if (!boks) return;
+      e.stopImmediatePropagation();
+      if (navn === "keydown" && e.key === "Escape") lukkBoks();
+    }, true);
+  const lukkBoks = () => {
+    if (boks) boks.remove();
+    boks = null;
+    document.getElementById("canvas").focus();
+  };
+  const aapneBoks = (tittel, tekst, knapp, metode) => {
+    lukkBoks();
+    boks = document.createElement("div");
+    boks.id = "kodeboks";
+    for (const navn of ["mousedown", "mouseup", "pointerdown", "click", "wheel"])
+      boks.addEventListener(navn, e => e.stopPropagation());
+    const overskrift = document.createElement("label");
+    overskrift.textContent = tittel;
+    overskrift.htmlFor = "kodefelt";
+    const felt = document.createElement("textarea");
+    felt.id = "kodefelt"; felt.value = tekst; felt.spellcheck = false;
+    const ja = document.createElement("button"), nei = document.createElement("button");
+    ja.textContent = knapp; nei.textContent = "Close";
+    ja.onclick = () => metode(felt, ja); nei.onclick = lukkBoks;
+    boks.append(overskrift, felt, ja, nei);
+    document.body.append(boks);
+    felt.focus(); felt.select();
+  };
+  side.visKode = kode => aapneBoks("Your save code. Keep it somewhere safe.", kode, "Copy",
+    async (felt, ja) => {
+      felt.focus(); felt.select();
+      try { await navigator.clipboard.writeText(felt.value); }
+      catch (feil) { document.execCommand("copy"); }
+      ja.textContent = "Copied";
+    });
+  side.hentKode = () => aapneBoks("Paste your save code here.", "", "Use this code",
+    felt => { limtInn = felt.value.trim() || "-"; lukkBoks(); });
+  side.taKode = () => { const kode = limtInn; limtInn = ""; return kode; };
+
   window.addEventListener("keydown", e => {
     if (["Tab", "F1", "F11", "Backspace", " ", "ArrowUp", "ArrowDown"].includes(e.key)
         || (e.ctrlKey && "sdfgpahejk".includes(e.key.toLowerCase())))

@@ -44,7 +44,7 @@ async def custom_site():
                 zip_ref.extractall(appdir.as_posix())
     else:
         import tarfile
-        async with platform.fopen("actionhero2.tar.gz?v=0.24.0-305c2875", "rb") as archive:
+        async with platform.fopen("actionhero2.tar.gz?v=0.27.0-fe4cfd80", "rb") as archive:
             tar = tarfile.open(fileobj=archive, mode="r:gz")
             tar.extractall(path=appdir.as_posix(), filter='tar')
             tar.close()
@@ -301,9 +301,15 @@ function show_infobox() {
     border: 2px solid #ffd740; background: transparent; color: #ffd740; cursor: pointer; }
   #start button:first-child { background: #ffd740; color: #14172e; }
   #start button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  #kodeboks { position: fixed; inset: 0; margin: auto; width: min(38rem, 90vw); height: fit-content; z-index: 9999998; display: grid;
+    grid-template-columns: 1fr 1fr; gap: .8rem; padding: 1.4rem; border-radius: .8rem; border: 2px solid #ffd740; background: #1a2044;
+    color: #eef1ff; font: 1.1rem system-ui, sans-serif; }
+  #kodeboks label, #kodeboks textarea { grid-column: 1 / -1; }
+  #kodeboks textarea { height: 9rem; font: .85rem monospace; word-break: break-all; }
+  #kodeboks button { font: inherit; padding: .6rem; border-radius: .5rem; border: 2px solid #ffd740; background: #ffd740; color: #14172e; cursor: pointer; }
 </style>
-<script>window.AH_VERSJON = "0.24.0-305c2875";</script>
-<script src="nettspill.js?v=0.24.0-305c2875"></script>
+<script>window.AH_VERSJON = "0.27.0-fe4cfd80";</script>
+<script src="nettspill.js?v=0.27.0-fe4cfd80"></script>
 </head>
 
 <body>
@@ -316,7 +322,7 @@ function show_infobox() {
     <p id="pute" style="white-space: pre-line"></p>
   </div>
   <p id="laster" role="status" hidden>Loading ...</p>
-  <p>alpha 0.24.0</p>
+  <p>alpha 0.27.0</p>
 </main>
 
     <div id="transfer" align=center>
